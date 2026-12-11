@@ -1,0 +1,29 @@
+{
+ "name": "AI Search Readiness",
+ "score": 38,
+ "weight": 10,
+ "what_works": [
+  "robots.txt doesn't block any AI crawler",
+  "Content is server-rendered (readable without JS)"
+ ],
+ "findings": [
+  {
+   "title": "No entity presence outside the site",
+   "severity": "High",
+   "description": "The search 'HITTO Agency Altea' returns no results about the agency. There are no directory listings, no LinkedIn company page and no confirmed Business Profile, so AI assistants have nothing to cite.",
+   "recommendation": "Create GBP, a LinkedIn company page and directory listings with consistent name/URL (fixes/05).",
+   "effort": "Medium",
+   "surface": "Off-Site Accounts",
+   "verify_check": "Re-run the 6 queries in 30 days."
+  },
+  {
+   "title": "No llms.txt",
+   "severity": "Low",
+   "description": "/llms.txt returns 404. It's optional and Google ignores it.",
+   "recommendation": "Optional: fixes/03-llms.txt.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "/llms.txt returns 200."
+  }
+ ]
+}

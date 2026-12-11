@@ -1,0 +1,48 @@
+{
+ "name": "Content Quality",
+ "score": 48,
+ "weight": 23,
+ "what_works": [
+  "Clear value proposition and audience problems on the homepage",
+  "Service pages explain what's included and what's not",
+  "Full Spanish and English versions"
+ ],
+ "findings": [
+  {
+   "title": "Projects page with no projects",
+   "severity": "High",
+   "description": "/projects shows 'Our first case studies are coming soon' (245 words). For an agency, proof of results is the main signal of trust (E-E-A-T).",
+   "recommendation": "Publish 2–3 real cases (problem, actions, results) or remove the page from the menu and sitemap until there are cases.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "/projects has 2+ cases with measurable results."
+  },
+  {
+   "title": "No blog or informational content",
+   "severity": "Medium",
+   "description": "The site has 8 pages per language and they're all commercial. There's nothing that answers questions like 'how much does Google Ads cost' or 'Meta Ads vs Google Ads', so the site only competes for a handful of terms.",
+   "recommendation": "Create 4–6 guide articles linked to the services (see the Content Gap Matrix).",
+   "effort": "High",
+   "surface": "Codebase/CMS",
+   "verify_check": "New URLs indexed in GSC with impressions."
+  },
+  {
+   "title": "Typos and inconsistencies in the copy",
+   "severity": "Low",
+   "description": "'Everything by writing', 'Report that make sense', 'Five steps' with a 4-step process, an H-I-T-T-O method where the second T has no letter, 'every dollar spent' for a business in Spain.",
+   "recommendation": "Apply the fixes in fixes/05-copy-and-offsite.md.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Reread About and Paid Media."
+  },
+  {
+   "title": "Rioplatense Spanish (voseo) for a Spanish market",
+   "severity": "Info",
+   "description": "The Spanish copy uses 'vos'/'identificás'. That may be a brand choice, but it doesn't match the regional searcher on the Costa Blanca.",
+   "recommendation": "Brand decision: consider using 'tú' on the Spanish version.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "N/A"
+  }
+ ]
+}

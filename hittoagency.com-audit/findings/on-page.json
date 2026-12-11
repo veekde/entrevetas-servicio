@@ -1,0 +1,38 @@
+{
+ "name": "On-Page SEO",
+ "score": 42,
+ "weight": 20,
+ "what_works": [
+  "Service pages have their own titles and OG images",
+  "Correct viewport and twitter:card summary_large_image"
+ ],
+ "findings": [
+  {
+   "title": "Duplicate title and description on 5 of 8 pages per language",
+   "severity": "High",
+   "description": "Home, About, Contact, Projects and Privacy share 'HITTO Agency — Digital marketing with clear direction' and the same description (and their Spanish equivalents). 10 of 16 URLs have duplicate metadata.",
+   "recommendation": "Use the CSV in fixes/04-titles-and-descriptions.csv.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Each URL has a unique <title>."
+  },
+  {
+   "title": "No H1 on 12 of 16 pages, and no visible H1 on the mobile homepage",
+   "severity": "High",
+   "description": "The service, contact, projects and privacy pages (both languages) have no H1. On mobile, the homepage title is an H2 (in the rendered DOM at Pixel 7 there are 0 visible H1s), and Google indexes the mobile version.",
+   "recommendation": "Set the main title of each page to Heading 1, including the mobile breakpoint of the home.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Visible H1 count = 1 at 1366px and on mobile."
+  },
+  {
+   "title": "Titles and descriptions without location or service keywords",
+   "severity": "Medium",
+   "description": "Service titles are 18–29 characters ('Web Design - Hitto') and their descriptions 35–55. None mention Altea/Costa Blanca or platforms (Google Ads, Meta Ads).",
+   "recommendation": "Proposed titles of 45–60 characters with service + location.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "CSV applied; CTR in GSC after 30 days."
+  }
+ ]
+}

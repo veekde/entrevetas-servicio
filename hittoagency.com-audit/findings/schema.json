@@ -1,0 +1,19 @@
+{
+ "name": "Schema / Structured Data",
+ "score": 45,
+ "weight": 10,
+ "what_works": [
+  "ProfessionalService JSON-LD present on all pages with phone, hours and areaServed"
+ ],
+ "findings": [
+  {
+   "title": "Minimal schema: no address, logo, email, founder, WebSite or Service",
+   "severity": "Medium",
+   "description": "The JSON-LD only has name, url, telephone, image, priceRange, areaServed, hours and sameAs pointing to a personal LinkedIn profile. It doesn't link Instagram or describe the services.",
+   "recommendation": "Replace it with fixes/01-organization-schema.jsonld and add 02-service-schema.jsonld to each service.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Rich Results Test without errors; validator.schema.org shows Organization + Person + WebSite."
+  }
+ ]
+}

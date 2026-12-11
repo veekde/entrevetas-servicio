@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.hittoagency.com/#organization",
+      "name": "HITTO Agency",
+      "alternateName": "Hitto",
+      "url": "https://www.hittoagency.com/",
+      "logo": "https://framerusercontent.com/images/oH01k5qOAq2LXRx8XNmQ1TBx6NY.svg",
+      "image": "https://framerusercontent.com/images/7NcqbxS3whIqGaMoxceUdp1LXrs.png",
+      "description": "Agencia de marketing digital en Altea (Costa Blanca): estrategia, redes sociales, paid media y diseño web.",
+      "email": "hello@hittoagency.com",
+      "telephone": "+34611593080",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Altea",
+        "addressCountry": "ES"
+      },
+      "areaServed": ["Altea", "Altea la Vella", "Altea Hills", "Benidorm", "Alicante", "Dénia", "Calpe", "Pedreguer", "L'Alfàs del Pi", "La Nucía", "Polop", "Villajoyosa", "Finestrat", "Xàbia", "Moraira", "Benissa"],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:30"
+      },
+      "knowsLanguage": ["es", "en"],
+      "founder": {"@id": "https://www.hittoagency.com/about-us#founder"},
+      "sameAs": [
+        "https://www.instagram.com/hitto.agency/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.hittoagency.com/about-us#founder",
+      "name": "Victoria",
+      "worksFor": {"@id": "https://www.hittoagency.com/#organization"},
+      "url": "https://www.hittoagency.com/about-us",
+      "sameAs": ["https://www.linkedin.com/in/victoriamdelguis/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.hittoagency.com/#website",
+      "url": "https://www.hittoagency.com/",
+      "name": "HITTO Agency",
+      "inLanguage": ["en", "es"],
+      "publisher": {"@id": "https://www.hittoagency.com/#organization"}
+    }
+  ]
+}

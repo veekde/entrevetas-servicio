@@ -1,0 +1,29 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Paid Media Management",
+    "serviceType": "Gestión de campañas de Meta Ads, Google Ads y email marketing",
+    "url": "https://www.hittoagency.com/services/paid-media-management",
+    "provider": {"@id": "https://www.hittoagency.com/#organization"},
+    "areaServed": "Costa Blanca, España"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Social Media Strategy & Content",
+    "serviceType": "Estrategia y contenido para redes sociales",
+    "url": "https://www.hittoagency.com/services/social-media-strategy-content",
+    "provider": {"@id": "https://www.hittoagency.com/#organization"},
+    "areaServed": "Costa Blanca, España"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Web Design",
+    "serviceType": "Diseño web orientado a conversión",
+    "url": "https://www.hittoagency.com/services/web-design",
+    "provider": {"@id": "https://www.hittoagency.com/#organization"},
+    "areaServed": "Costa Blanca, España"
+  }
+]

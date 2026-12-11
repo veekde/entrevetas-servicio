@@ -1,0 +1,19 @@
+{
+ "name": "Images",
+ "score": 35,
+ "weight": 5,
+ "what_works": [
+  "CDN with responsive sizes (framerusercontent with width/scale-down)"
+ ],
+ "findings": [
+  {
+   "title": "Most images have no alt text",
+   "severity": "Medium",
+   "description": "Homepage: 46 of 55 images visible on desktop have no alt. Across the HTML, 13 of 20 on About/Services, 23 of 38 on Home.",
+   "recommendation": "In Framer, add alt text to every meaningful image (decorative ones can stay empty). Include the logo: 'HITTO Agency'.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Images without alt < 10% on Home."
+  }
+ ]
+}

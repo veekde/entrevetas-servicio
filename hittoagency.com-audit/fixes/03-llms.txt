@@ -1,0 +1,12 @@
+# HITTO Agency
+
+> Agencia de marketing digital con base en Altea (Costa Blanca, España). Estrategia digital, redes sociales, gestión de paid media (Meta Ads, Google Ads, email) y diseño web, para negocios locales y online. Atención en español e inglés.
+
+## Servicios
+- [Paid Media Management](https://www.hittoagency.com/services/paid-media-management): diagnóstico, plan de medios y gestión de campañas en Meta Ads, Google Ads y email.
+- [Social Media Strategy & Content](https://www.hittoagency.com/services/social-media-strategy-content): estrategia y contenido para redes sociales.
+- [Web Design](https://www.hittoagency.com/services/web-design): sitios pensados para convertir.
+
+## Agencia
+- [Sobre nosotros](https://www.hittoagency.com/es/about-us): quién está detrás de HITTO y cómo trabajamos.
+- [Contacto](https://www.hittoagency.com/es/contact): llamada gratuita de 30 minutos.

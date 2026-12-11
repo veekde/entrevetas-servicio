@@ -1,0 +1,708 @@
+{
+ "meta": {
+  "domain": "hittoagency.com",
+  "url": "https://www.hittoagency.com/",
+  "audit_date": "2026-12-11",
+  "pages_crawled": 16,
+  "html_pages": 16,
+  "sitemap_urls": 16,
+  "data_sources": [
+   "curl (raw HTML of the 16 sitemap URLs)",
+   "Playwright Chromium (render, screenshots, lab metrics)",
+   "WebSearch"
+  ],
+  "unavailable": [
+   "GSC",
+   "GA4",
+   "CrUX",
+   "PSI",
+   "DataForSEO",
+   "Moz/Bing backlinks",
+   "claude-seo crawl scripts (no direct DNS in the cloud container)"
+  ]
+ },
+ "summary": {
+  "health_score": 54,
+  "business_type": "Local service agency (digital marketing, service area: Costa Blanca), bilingual EN/ES",
+  "top_findings": [
+   "Founder bio disappears after JavaScript loads",
+   "10 of 16 URLs with duplicate title/description",
+   "No H1 on 12 of 16 pages, nor on the mobile homepage",
+   "No presence outside the site (GBP, directories, LinkedIn company page)",
+   "Projects page with no cases"
+  ],
+  "quick_wins": [
+   "Unique titles/descriptions (CSV)",
+   "H1 on every page",
+   "Restore the founder section",
+   "Expanded JSON-LD",
+   "Alt text on images",
+   "hreflang en instead of en-AU"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 72,
+   "weight": 22,
+   "what_works": [
+    "HTTPS with HSTS, HTTP/2, x-content-type-options",
+    "robots.txt allows everything and declares the sitemap",
+    "Self-referencing canonical on all 16 pages",
+    "Reciprocal hreflang en-AU/es/x-default on all pages",
+    "Real 404 for missing URLs; hittoagency.com → www via 308"
+   ],
+   "findings": [
+    {
+     "title": "Founder bio exists in the server HTML but disappears after JavaScript loads",
+     "severity": "High",
+     "description": "The 'Who is behind the agency' section (10+ years, PepsiCo, McDonald's, MediaMarkt...) is in the raw HTML of /about-us and /es/about-us, but after Framer hydration it is not in the DOM at any breakpoint (checked with Chromium at 1366px, 900px and Pixel 7). Visitors never see it and the server and rendered versions don't match.",
+     "recommendation": "Check in Framer that the section is not hidden on any breakpoint/variant and republish.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "In the browser, scroll through /about-us and find 'PepsiCo' in the visible text."
+    },
+    {
+     "title": "English locale tagged as en-AU for a Spain-based business",
+     "severity": "Medium",
+     "description": "The English version declares hreflang en-AU (and the sitemap is called sitemap_en-AU.xml), but the business is in Altea and serves the Costa Blanca, with British spelling ('Optimise'). en-AU tells Google the page is meant for Australia.",
+     "recommendation": "In Framer → Localization, change the English locale to generic 'en' (or en-GB). Keep x-default.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "View source: hreflang='en' on every page; sitemap renamed."
+    },
+    {
+     "title": "The HTTP → HTTPS redirect could not be checked",
+     "severity": "Info",
+     "description": "The environment's proxy only supports HTTPS, so http:// redirects were not checked.",
+     "recommendation": "Check manually that http://hittoagency.com goes to https://www.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -I http://hittoagency.com returns 301/308 to https://www."
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 48,
+   "weight": 23,
+   "what_works": [
+    "Clear value proposition and audience problems on the homepage",
+    "Service pages explain what's included and what's not",
+    "Full Spanish and English versions"
+   ],
+   "findings": [
+    {
+     "title": "Projects page with no projects",
+     "severity": "High",
+     "description": "/projects shows 'Our first case studies are coming soon' (245 words). For an agency, proof of results is the main signal of trust (E-E-A-T).",
+     "recommendation": "Publish 2–3 real cases (problem, actions, results) or remove the page from the menu and sitemap until there are cases.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "/projects has 2+ cases with measurable results."
+    },
+    {
+     "title": "No blog or informational content",
+     "severity": "Medium",
+     "description": "The site has 8 pages per language and they're all commercial. There's nothing that answers questions like 'how much does Google Ads cost' or 'Meta Ads vs Google Ads', so the site only competes for a handful of terms.",
+     "recommendation": "Create 4–6 guide articles linked to the services (see the Content Gap Matrix).",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "New URLs indexed in GSC with impressions."
+    },
+    {
+     "title": "Typos and inconsistencies in the copy",
+     "severity": "Low",
+     "description": "'Everything by writing', 'Report that make sense', 'Five steps' with a 4-step process, an H-I-T-T-O method where the second T has no letter, 'every dollar spent' for a business in Spain.",
+     "recommendation": "Apply the fixes in fixes/05-copy-and-offsite.md.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Reread About and Paid Media."
+    },
+    {
+     "title": "Rioplatense Spanish (voseo) for a Spanish market",
+     "severity": "Info",
+     "description": "The Spanish copy uses 'vos'/'identificás'. That may be a brand choice, but it doesn't match the regional searcher on the Costa Blanca.",
+     "recommendation": "Brand decision: consider using 'tú' on the Spanish version.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "N/A"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 42,
+   "weight": 20,
+   "what_works": [
+    "Service pages have their own titles and OG images",
+    "Correct viewport and twitter:card summary_large_image"
+   ],
+   "findings": [
+    {
+     "title": "Duplicate title and description on 5 of 8 pages per language",
+     "severity": "High",
+     "description": "Home, About, Contact, Projects and Privacy share 'HITTO Agency — Digital marketing with clear direction' and the same description (and their Spanish equivalents). 10 of 16 URLs have duplicate metadata.",
+     "recommendation": "Use the CSV in fixes/04-titles-and-descriptions.csv.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Each URL has a unique <title>."
+    },
+    {
+     "title": "No H1 on 12 of 16 pages, and no visible H1 on the mobile homepage",
+     "severity": "High",
+     "description": "The service, contact, projects and privacy pages (both languages) have no H1. On mobile, the homepage title is an H2 (in the rendered DOM at Pixel 7 there are 0 visible H1s), and Google indexes the mobile version.",
+     "recommendation": "Set the main title of each page to Heading 1, including the mobile breakpoint of the home.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Visible H1 count = 1 at 1366px and on mobile."
+    },
+    {
+     "title": "Titles and descriptions without location or service keywords",
+     "severity": "Medium",
+     "description": "Service titles are 18–29 characters ('Web Design - Hitto') and their descriptions 35–55. None mention Altea/Costa Blanca or platforms (Google Ads, Meta Ads).",
+     "recommendation": "Proposed titles of 45–60 characters with service + location.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "CSV applied; CTR in GSC after 30 days."
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 45,
+   "weight": 10,
+   "what_works": [
+    "ProfessionalService JSON-LD present on all pages with phone, hours and areaServed"
+   ],
+   "findings": [
+    {
+     "title": "Minimal schema: no address, logo, email, founder, WebSite or Service",
+     "severity": "Medium",
+     "description": "The JSON-LD only has name, url, telephone, image, priceRange, areaServed, hours and sameAs pointing to a personal LinkedIn profile. It doesn't link Instagram or describe the services.",
+     "recommendation": "Replace it with fixes/01-organization-schema.jsonld and add 02-service-schema.jsonld to each service.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test without errors; validator.schema.org shows Organization + Person + WebSite."
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 85,
+   "weight": 10,
+   "what_works": [
+    "Lab LCP 0.2–1.3 s and CLS ≤ 0.001 in Chromium (desktop and Pixel 7)",
+    "Framer static hosting with cache (ssg-status optimized)"
+   ],
+   "findings": [
+    {
+     "title": "Heavy HTML (250–430 KB) and no field data",
+     "severity": "Low",
+     "description": "The homepage HTML weighs 431 KB because Framer includes variants for every breakpoint. These are lab metrics from a US data center; there's no CrUX/PSI data.",
+     "recommendation": "Check PageSpeed Insights (mobile) and remove unused hidden sections/variants.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "PSI mobile ≥ 90; CrUX available when there's traffic."
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 38,
+   "weight": 10,
+   "what_works": [
+    "robots.txt doesn't block any AI crawler",
+    "Content is server-rendered (readable without JS)"
+   ],
+   "findings": [
+    {
+     "title": "No entity presence outside the site",
+     "severity": "High",
+     "description": "The search 'HITTO Agency Altea' returns no results about the agency. There are no directory listings, no LinkedIn company page and no confirmed Business Profile, so AI assistants have nothing to cite.",
+     "recommendation": "Create GBP, a LinkedIn company page and directory listings with consistent name/URL (fixes/05).",
+     "effort": "Medium",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Re-run the 6 queries in 30 days."
+    },
+    {
+     "title": "No llms.txt",
+     "severity": "Low",
+     "description": "/llms.txt returns 404. It's optional and Google ignores it.",
+     "recommendation": "Optional: fixes/03-llms.txt.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "/llms.txt returns 200."
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 35,
+   "weight": 5,
+   "what_works": [
+    "CDN with responsive sizes (framerusercontent with width/scale-down)"
+   ],
+   "findings": [
+    {
+     "title": "Most images have no alt text",
+     "severity": "Medium",
+     "description": "Homepage: 46 of 55 images visible on desktop have no alt. Across the HTML, 13 of 20 on About/Services, 23 of 38 on Home.",
+     "recommendation": "In Framer, add alt text to every meaningful image (decorative ones can stay empty). Include the logo: 'HITTO Agency'.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Images without alt < 10% on Home."
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "WebSearch",
+  "note": "No measured volumes or positions: numeric fields are null. Difficulty/opportunity are qualitative estimates based on the competition observed.",
+  "items": [
+   {
+    "keyword": "digital marketing agency altea",
+    "intent": "Commercial",
+    "target_url": "/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "agencia marketing digital altea",
+    "intent": "Commercial",
+    "target_url": "/es/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "agencia marketing digital costa blanca",
+    "intent": "Commercial",
+    "target_url": "/es/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "digital marketing agency costa blanca",
+    "intent": "Commercial",
+    "target_url": "/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "agencia de publicidad benidorm",
+    "intent": "Commercial",
+    "target_url": "/es/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "google ads agency costa blanca",
+    "intent": "Commercial",
+    "target_url": "/services/paid-media-management",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "gestión google ads alicante",
+    "intent": "Commercial",
+    "target_url": "/es/services/paid-media-management",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "meta ads agencia alicante",
+    "intent": "Commercial",
+    "target_url": "/es/services/paid-media-management",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "social media manager altea",
+    "intent": "Commercial",
+    "target_url": "/services/social-media-strategy-content",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "community manager benidorm",
+    "intent": "Commercial",
+    "target_url": "/es/services/social-media-strategy-content",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "diseño web altea",
+    "intent": "Commercial",
+    "target_url": "/es/services/web-design",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "web design costa blanca",
+    "intent": "Commercial",
+    "target_url": "/services/web-design",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "High"
+   },
+   {
+    "keyword": "marketing consultant for expats spain",
+    "intent": "Commercial",
+    "target_url": "/",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "cuánto cuesta una campaña de google ads",
+    "intent": "Informational",
+    "target_url": "(nuevo artículo)",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "meta ads o google ads qué elegir",
+    "intent": "Informational",
+    "target_url": "(nuevo artículo)",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "cómo medir resultados de marketing digital",
+    "intent": "Informational",
+    "target_url": "(nuevo artículo)",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium"
+   },
+   {
+    "keyword": "marketing para negocios turísticos costa blanca",
+    "intent": "Informational",
+    "target_url": "(nuevo artículo)",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed in WebSearch results",
+    "est_difficulty": "Medium",
+    "opportunity": "High"
+   }
+  ]
+ },
+ "paa_and_questions": {
+  "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "items": [
+   {
+    "question": "¿Cuánto cuesta contratar una agencia de marketing digital?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   },
+   {
+    "question": "¿Cuánto hay que invertir en Google Ads para un negocio local?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   },
+   {
+    "question": "¿Qué es mejor, Meta Ads o Google Ads?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   },
+   {
+    "question": "¿Cómo sé si mi marketing está funcionando?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   },
+   {
+    "question": "¿Qué incluye la gestión de redes sociales?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   },
+   {
+    "question": "¿Cuánto tarda en verse resultado una campaña?",
+    "source_type": "inferred_question",
+    "answered_on_site": "No"
+   }
+  ]
+ },
+ "competitor_comparison": {
+  "selection_method": "WebSearch: 'digital marketing agency Costa Blanca Altea Benidorm' and 'agencia marketing digital Altea'",
+  "competitors": [
+   {
+    "name": "ORGANIK MARKETING",
+    "location": "Benidorm",
+    "note": "Google/Meta Ads, local SEO, web; team of 7 (Sortlist)"
+   },
+   {
+    "name": "Arko Group",
+    "location": "Benidorm",
+    "note": "SEO, AI and web (GoodFirms)"
+   },
+   {
+    "name": "Digital Spain",
+    "location": "Costa Blanca",
+    "note": "Web, WordPress, SEO; lists Altea and Benidorm (TechBehemoths)"
+   }
+  ],
+  "dimensions": [
+   "Directory listings",
+   "Case studies",
+   "Local SEO",
+   "Blog/content"
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Case studies with results",
+   "priority": "High"
+  },
+  {
+   "topic": "Local service page 'Marketing agency in Altea/Benidorm'",
+   "priority": "High"
+  },
+  {
+   "topic": "Guides: Google Ads cost, Meta vs Google, how to measure results",
+   "priority": "Medium"
+  },
+  {
+   "topic": "Marketing for tourism/hospitality businesses on the Costa Blanca",
+   "priority": "Medium"
+  },
+  {
+   "topic": "FAQ on service pages",
+   "priority": "Medium"
+  }
+ ],
+ "ai_readiness": {
+  "summary": "Crawlers allowed and server-rendered content, but zero external entity presence.",
+  "score": 38,
+  "citability_score": 40,
+  "agentic_fraction": "Not measured (Lighthouse not available)",
+  "llms_txt": "404 (optional)",
+  "crawlers": {
+   "GPTBot": "allowed",
+   "ClaudeBot": "allowed",
+   "PerplexityBot": "allowed",
+   "Google-Extended": "allowed"
+  }
+ },
+ "assistant_visibility": {
+  "tested_date": "2026-12-11",
+  "recheck_date": "2027-01-10",
+  "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "disclaimer": "Search results, not real answers from assistants.",
+  "queries": [
+   {
+    "query": "agencia marketing digital Altea",
+    "hitto_present": false
+   },
+   {
+    "query": "digital marketing agency Costa Blanca Altea Benidorm",
+    "hitto_present": false
+   },
+   {
+    "query": "\"HITTO Agency\" Altea",
+    "hitto_present": false
+   }
+  ]
+ },
+ "offsite_entity": {
+  "canonical_name": "HITTO Agency",
+  "alternate_names": [
+   "Hitto",
+   "HITTO"
+  ],
+  "profiles": [
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/hitto.agency/",
+    "status": "Linked from the site; not in schema"
+   },
+   {
+    "platform": "LinkedIn (personal)",
+    "url": "https://www.linkedin.com/in/victoriamdelguis/",
+    "status": "In schema"
+   },
+   {
+    "platform": "Google Business Profile",
+    "url": null,
+    "status": "Not found"
+   },
+   {
+    "platform": "LinkedIn company page",
+    "url": null,
+    "status": "Not found"
+   }
+  ],
+  "fact_contradictions": [
+   "Locale en-AU vs business in Spain",
+   "'every dollar' vs euro market"
+  ]
+ },
+ "fix_kit": {
+  "fixes_dir": "fixes/",
+  "unconfirmed_facts": [
+   "Founder's surname",
+   "URLs for GBP / LinkedIn company page",
+   "Whether to publish the phone number visibly"
+  ],
+  "files": [
+   {
+    "name": "01-organization-schema.jsonld",
+    "ready_to_paste": false
+   },
+   {
+    "name": "02-service-schema.jsonld",
+    "ready_to_paste": true
+   },
+   {
+    "name": "03-llms.txt",
+    "ready_to_paste": true
+   },
+   {
+    "name": "04-titles-and-descriptions.csv",
+    "ready_to_paste": true
+   },
+   {
+    "name": "05-copy-and-offsite.md",
+    "ready_to_paste": true
+   },
+   {
+    "name": "README.md",
+    "ready_to_paste": false
+   }
+  ]
+ },
+ "supplementary": {
+  "backlinks": {
+   "status": "Not measured (no Moz/Bing/Common Crawl credentials available in this environment)"
+  },
+  "sxo": {
+   "note": "Searches for 'agency + town' return directories (Clutch, Sortlist, DesignRush) and Maps: GBP and directory listings matter as much as the website."
+  },
+  "visual_mobile": {
+   "note": "No horizontal scroll; clear hero and CTAs on mobile; 1–3 targets <24px per page."
+  }
+ },
+ "limitations": [
+  "The claude-seo scripts couldn't run (the cloud container has no direct DNS); crawling was done with curl + Playwright over the 16 sitemap URLs.",
+  "Performance is lab-only from a US data center; no CrUX/PSI.",
+  "No GSC/GA4: no real positions or traffic.",
+  "The HTTP→HTTPS redirect wasn't checked (the proxy only handles HTTPS)."
+ ],
+ "recheck": {
+  "target_date": "2027-01-10",
+  "checks": [
+   "Unique titles on 16/16",
+   "Visible H1 on 16/16 (desktop and mobile)",
+   "Founder bio visible",
+   "Rich Results Test without errors",
+   "Re-run the 3 entity searches"
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Unique titles/descriptions",
+     "H1 on every page",
+     "Restore founder section"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "New JSON-LD",
+     "Alt text",
+     "hreflang en",
+     "Google Business Profile"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "2–3 case studies",
+     "Local page Altea/Benidorm",
+     "4–6 guides",
+     "Directories and LinkedIn company page"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "Connect GSC and GA4",
+     "Monthly review"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

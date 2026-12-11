@@ -1,0 +1,41 @@
+{
+ "name": "Technical SEO",
+ "score": 72,
+ "weight": 22,
+ "what_works": [
+  "HTTPS with HSTS, HTTP/2, x-content-type-options",
+  "robots.txt allows everything and declares the sitemap",
+  "Self-referencing canonical on all 16 pages",
+  "Reciprocal hreflang en-AU/es/x-default on all pages",
+  "Real 404 for missing URLs; hittoagency.com → www via 308"
+ ],
+ "findings": [
+  {
+   "title": "Founder bio exists in the server HTML but disappears after JavaScript loads",
+   "severity": "High",
+   "description": "The 'Who is behind the agency' section (10+ years, PepsiCo, McDonald's, MediaMarkt...) is in the raw HTML of /about-us and /es/about-us, but after Framer hydration it is not in the DOM at any breakpoint (checked with Chromium at 1366px, 900px and Pixel 7). Visitors never see it and the server and rendered versions don't match.",
+   "recommendation": "Check in Framer that the section is not hidden on any breakpoint/variant and republish.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "In the browser, scroll through /about-us and find 'PepsiCo' in the visible text."
+  },
+  {
+   "title": "English locale tagged as en-AU for a Spain-based business",
+   "severity": "Medium",
+   "description": "The English version declares hreflang en-AU (and the sitemap is called sitemap_en-AU.xml), but the business is in Altea and serves the Costa Blanca, with British spelling ('Optimise'). en-AU tells Google the page is meant for Australia.",
+   "recommendation": "In Framer → Localization, change the English locale to generic 'en' (or en-GB). Keep x-default.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "View source: hreflang='en' on every page; sitemap renamed."
+  },
+  {
+   "title": "The HTTP → HTTPS redirect could not be checked",
+   "severity": "Info",
+   "description": "The environment's proxy only supports HTTPS, so http:// redirects were not checked.",
+   "recommendation": "Check manually that http://hittoagency.com goes to https://www.",
+   "effort": "Low",
+   "surface": "Hosting/DNS",
+   "verify_check": "curl -I http://hittoagency.com returns 301/308 to https://www."
+  }
+ ]
+}
